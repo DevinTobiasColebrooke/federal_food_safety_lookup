@@ -1,12 +1,13 @@
 class GeminiTextGenerationService
-  # HARDCODED API KEY AS REQUESTED.
-  GEMINI_API_KEY = 'AIzaSyAfp19uW2nyUT1wCCWSslCNxsETbOSJ_U0'
   BASE_URL = 'https://generativelanguage.googleapis.com/v1'
   MODEL = 'gemini-2.5-flash' # A suitable model for quick summarization
 
   def initialize
-    if GEMINI_API_KEY.blank?
-      raise "FATAL: Gemini API key is missing (hardcoded check failed)."
+    # Load API key from credentials
+    @api_key = Rails.application.credentials.dig(:development, :gemini_api_key)
+
+    if @api_key.blank?
+      raise "FATAL: Gemini API key is missing from credentials."
     end
 
     @http_client = Faraday.new(url: BASE_URL) do |f|
@@ -34,7 +35,7 @@ class GeminiTextGenerationService
     }
 
     # 3. Execute API Call
-    url = "models/#{MODEL}:generateContent?key=#{GEMINI_API_KEY}"
+    url = "models/#{MODEL}:generateContent?key=#{@api_key}"
     response = @http_client.post(url, payload)
 
     unless response.success?

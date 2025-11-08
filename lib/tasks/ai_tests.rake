@@ -31,7 +31,9 @@ namespace :ai do
       puts "\n--- DEBUG: Testing GeminiTextGenerationService Direct Call ---"
       service = GeminiTextGenerationService.new
       food_data = UsdaFoodSearchService.new.fetch_details(note.food_fdc_id)
-      api_key = GeminiTextGenerationService::GEMINI_API_KEY
+
+      # Now fetching API key from the initialized service instance
+      api_key = service.instance_variable_get(:@api_key)
       model = GeminiTextGenerationService::MODEL
 
       if food_data.blank?
