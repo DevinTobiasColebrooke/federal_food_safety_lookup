@@ -1,0 +1,50 @@
+<div class="max-w-4xl mx-auto p-4">
+  <h1 class="text-3xl font-bold mb-6">Federal Food Safety Lookup</h1>
+  
+  <%# Semantic Search Form - Always present %>
+  <div data-controller="semantic-search" class="mb-8">
+    <%= form_with url: semantic_search_notes_path, method: :get, data: { action: "submit->semantic-search#showSpinner keyup->semantic-search#handleSemanticInput", 'semantic-search-target': "form" } do |form| %>
+      <label class="block text-lg font-medium mb-2">Search Your Notes (Semantic)</label>
+      <div class="flex items-center space-x-2">
+        <%= form.text_field :semantic_query, 
+          placeholder: "Search for notes about high-fiber snacks or unsafe additives...", 
+          class: "flex-grow p-2 border rounded-l-md",
+          data: { 'semantic-search-target': "input" } %>
+        <button type="submit" class="bg-indigo-600 text-white p-2 rounded-r-md hover:bg-indigo-700">Search</button>
+        <span data-semantic-search-target="spinner" class="hidden animate-spin h-5 w-5 text-indigo-500">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10" stroke-width="4" class="opacity-25"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+        </span>
+      </div>
+    <% end %>
+  </div>
+  
+  <%# Semantic Search Results Turbo Frame (Phase 6.2) %>
+  <turbo-frame id="semantic_note_results" data-semantic-search-target="resultsFrame" data-action="turbo:frame-load->semantic-search#hideSpinner">
+    <%# Initial content can be a helpful message %>
+    <p class="text-gray-500">Your semantic search results will appear here.</p>
+  </turbo-frame>
+  
+  <h2 class="text-2xl font-bold mt-10 mb-4">USDA Food Search</h2>
+  
+  <%# USDA Search Form %>
+  <div data-controller="search-form" class="mb-4">
+    <%= form_with url: food_search_path, method: :get, data: { action: "submit->search-form#showSpinner keyup->search-form#handleInput", 'search-form-target': "form" } do |form| %>
+      <div class="flex items-center space-x-2">
+        <%= form.text_field :query, 
+          placeholder: "Enter food name, e.g., 'avocado' or 'chicken breast'", 
+          class: "flex-grow p-2 border rounded-l-md",
+          data: { 'search-form-target': "input" } %>
+        <button type="submit" class="bg-green-600 text-white p-2 rounded-r-md hover:bg-green-700">Search</button>
+        <span data-search-form-target="spinner" class="hidden animate-spin h-5 w-5 text-green-500">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10" stroke-width="4" class="opacity-25"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+        </span>
+      </div>
+    <% end %>
+  </div>
+
+  <%# USDA Search Results Turbo Frame (Phase 6.2) %>
+  <turbo-frame id="food_search_results" data-search-form-target="resultsFrame" data-action="turbo:frame-load->search-form#hideSpinner">
+    <%# Initial content %>
+    <p class="text-gray-500">Start typing to search the USDA FoodData Central database.</p>
+  </turbo-frame>
+</div>

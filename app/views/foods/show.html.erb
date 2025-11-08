@@ -1,0 +1,84 @@
+<div class="max-w-4xl mx-auto p-4">
+  <%= link_to "← Back to Search", root_path, class: "text-blue-600 hover:text-blue-800 mb-4 inline-block" %>
+
+  <div class="bg-white shadow rounded-lg p-6 mb-6">
+    <h1 class="text-3xl font-bold mb-4"><%= @food_detail['description'] %></h1>
+
+    <div class="mb-6">
+      <h2 class="text-xl font-semibold mb-2">FDC ID</h2>
+      <p class="text-gray-700"><%= @food_detail['fdc_id'] %></p>
+    </div>
+
+    <% if @food_detail['ingredients'].present? %>
+      <div class="mb-6">
+        <h2 class="text-xl font-semibold mb-2">Ingredients</h2>
+        <p class="text-gray-700"><%= @food_detail['ingredients'] %></p>
+      </div>
+    <% end %>
+
+    <% if @food_detail['nutrients'].present? %>
+      <div class="mb-6">
+        <h2 class="text-xl font-semibold mb-2">Key Nutrients</h2>
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+              <tr>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nutrient</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Unit</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+              <% @food_detail['nutrients'].first(20).each do |nutrient| %>
+                <tr>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900"><%= nutrient[:name] %></td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900"><%= nutrient[:amount] %></td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= nutrient[:unit_name] %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Create Note Form -->
+  <div class="bg-white shadow rounded-lg p-6 mb-6">
+    <h2 class="text-2xl font-bold mb-4">Create a Note</h2>
+    <%= form_with url: food_notes_path(@fdc_id), method: :post, class: "space-y-4" do |form| %>
+      <div>
+        <%= form.label :content, "Your thoughts about this food:", class: "block text-sm font-medium text-gray-700 mb-2" %>
+        <%= form.text_area :content, name: "note[content]", rows: 4, placeholder: "Enter your observations, safety concerns, or notes...", class: "w-full p-2 border rounded-md", required: true %>
+      </div>
+
+      <div>
+        <%= form.submit "Create Note (AI Summary will be generated)", class: "bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 cursor-pointer" %>
+      </div>
+      
+      <p class="text-sm text-gray-500">
+        After creating the note, an AI-powered summary will be generated automatically in the background.
+      </p>
+    <% end %>
+  </div>
+
+  <!-- Notes List -->
+  <div id="food_detail_notes_list" class="bg-white shadow rounded-lg p-6">
+    <h2 class="text-2xl font-bold mb-4">Your Notes</h2>
+
+    <%= turbo_stream_from "notes" %>
+    <% @notes.each do |note| %>
+      <%= turbo_stream_from note %>
+    <% end %>
+
+    <% if @notes.any? %>
+      <div class="space-y-4">
+        <% @notes.each do |note| %>
+          <%= render partial: 'notes/note', locals: { note: note } %>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-gray-500">No notes yet. Create one above!</p>
+    <% end %>
+  </div>
+</div>

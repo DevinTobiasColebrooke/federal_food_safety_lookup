@@ -1,0 +1,21 @@
+<div class="mt-4">
+  <% if search_results.any? %>
+    <ul class="divide-y divide-gray-200 bg-white shadow rounded-lg">
+      <% search_results.each do |food| %>
+        <li class="p-4 hover:bg-gray-50">
+          <%= link_to food_path(food.fdc_id), class: "block", data: { turbo_frame: "_top" } do %>
+            <p class="text-lg font-semibold text-gray-900"><%= food.description %></p>
+            <p class="text-sm text-gray-500">Data Type: <%= food.data_type %></p>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+    
+    <%# Pagy Navigation (P6) - Using new Pagy 43 syntax %>
+    <div class="flex justify-center mt-4">
+      <%== pagy.series_nav %>
+    </div>
+  <% else %>
+    <p class="text-gray-500 p-4">No results found for your search.</p>
+  <% end %>
+</div>

@@ -1,0 +1,36 @@
+<div class="mt-4">
+  <% if notes.any? %>
+    <div class="space-y-4 mb-4">
+      <% notes.each do |note| %>
+        <div class="border rounded-lg p-4 bg-white shadow hover:shadow-md transition-shadow">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-semibold text-lg text-gray-900">
+              <%= note.title.presence || "Note ##{note.id}" %>
+            </h3>
+            <span class="text-xs px-2 py-1 rounded bg-green-100 text-green-800">
+              <%= note.embedding_status.titleize %>
+            </span>
+          </div>
+          
+          <p class="text-gray-700 mb-3"><%= truncate(note.content, length: 200) %></p>
+          
+          <div class="flex justify-between items-center text-sm text-gray-500">
+            <span>Created <%= time_ago_in_words(note.created_at) %> ago</span>
+            <% if note.food_fdc_id.present? %>
+              <%= link_to "View Food Details →", food_path(note.food_fdc_id), class: "text-blue-600 hover:text-blue-800", data: { turbo_frame: "_top" } %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+    
+    <%# Pagy Navigation - Using new Pagy 43 syntax %>
+    <div class="flex justify-center mt-4">
+      <%== pagy.series_nav if pagy.pages > 1 %>
+    </div>
+  <% else %>
+    <div class="p-4 bg-gray-50 rounded-lg">
+      <p class="text-gray-500 text-center">No matching notes found. Try a different search term.</p>
+    </div>
+  <% end %>
+</div>
