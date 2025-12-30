@@ -5,7 +5,7 @@ gem "rails", "~> 8.0.4"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem "propshaft"
 # Use postgresql as the database for Active Record
-gem "pg", "~> 1.1"
+gem "pg", "~> 1.6"
 gem "pgvector"
 gem "neighbor"
 gem "pagy", "~> 43.0"
